@@ -300,7 +300,14 @@ function Booking() {
     e.preventDefault();
     setStatus("loading");
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form) as any);
+    const fd = new FormData(form);
+    const data = {
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      type: String(fd.get("type") ?? ""),
+      message: String(fd.get("message") ?? ""),
+    };
     try {
       const res = await fetch("/api/book", {
         method: "POST",
